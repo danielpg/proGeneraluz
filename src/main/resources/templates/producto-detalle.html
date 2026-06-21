@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/head :: head(${p != null ? p.titulo : 'Producto'})}"></head>
+<body>
+<div th:replace="~{layout/header :: header}"></div>
+<main class="product-detail-page" th:if="${p != null}">
+<div class="container">
+<nav class="breadcrumb-nav">
+	<a th:href="@{/IndexController(action='productos')}">CATALOGO DE GRUPOS ELECTROGENOS</a> &gt; <span th:text="${#strings.toUpperCase(p.titulo)}">PRODUCTO</span>
+</nav>
+<div class="product-header">
+	<h1 th:text="${#strings.toUpperCase(p.titulo)}">PRODUCTO</h1>
+	<span class="badge-diesel">DIESEL</span>
+</div>
+<div class="product-main-grid">
+<div class="product-visuals">
+<div class="main-image-container">
+<img th:src="@{${p.imagen_url}}" th:alt="${p.titulo}" id="main-product-img">
+</div>
+<div class="characteristics-section">
+<h2>CARACTERISTICAS</h2>
+<ul class="char-list">
+<li><i class="fas fa-bolt"></i> <strong>Potencia:</strong> <span th:text="${p.potencia}">0</span> kVA</li>
+<li><i class="fas fa-gas-pump"></i> <strong>Combustible:</strong> Diesel</li>
+<li><i class="fas fa-plug"></i> <strong>Conexion:</strong> Trifasica</li>
+</ul>
+<div class="char-description">
+<p th:text="${p.descripcion}">
+</p>
+</div>
+</div>
+</div>
+<div class="product-sidebar">
+<div class="purchase-card" id="purchase-container">
+<h3>COMPRA ESTE EQUIPO</h3>
+<p>Complete el formulario para obtener una cotizacion.</p>
+<form id="purchase-form">
+<input type="hidden" name="productoId" th:value="${p.id}">
+<div class="form-group-minimal">
+<input type="text" name="nombre" placeholder="Nombre Completo" required>
+</div>
+<div class="form-group-minimal">
+<input type="email" name="email" placeholder="Correo Electronico" required>
+</div>
+<div class="form-group-minimal">
+<input type="tel" name="telefono" placeholder="Telefono" required>
+</div>
+<button type="submit" class="btn-submit-purchase" id="btn-submit">ENVIAR SOLICITUD</button>
+</form>
+</div>
+<div id="success-message" class="success-card hidden">
+<div class="success-icon"><i class="fas fa-check-circle"></i></div>
+<h3>SOLICITUD ENVIADA</h3>
+<p>Hemos recibido tu solicitud, te estaremos contactando pronto.</p>
+</div>
+</div>
+</div>
+<div class="trust-footer">
+<div class="trust-item">
+<div class="trust-icon-box">
+<i class="fas fa-shield-alt">
+</i>
+<span class="trust-number">+10</span>
+</div>
+<div class="trust-text">
+<strong>ANOS</strong>
+<span>DE EXPERIENCIA</span>
+</div>
+</div>
+<div class="trust-item">
+<div class="trust-icon-box">
+<i class="fas fa-tools">
+</i>
+</div>
+<div class="trust-text">
+<strong>Soporte</strong>
+<span>Profesional</span>
+</div>
+</div>
+<div class="trust-item">
+<div class="trust-icon-box">
+<i class="fas fa-map-marked-alt">
+</i>
+</div>
+<div class="trust-text">
+<strong>Cobertura</strong>
+<span>Nacional</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<div th:replace="~{layout/footer :: footer}">
+</div>
+<script>
+	document.getElementById('purchase-form')?.addEventListener('submit',function(e){
+		e.preventDefault();
+		const btn=document.getElementById('btn-submit');
+		btn.disabled=true;
+		btn.innerText='ENVIANDO...';
+	fetch('IndexController?action=procesarCompra',
+		{method:'POST',body:new URLSearchParams(new FormData(this)),headers:{'Content-Type':'application/x-www-form-urlencoded'}})
+	.then(r=>
+		r.text()).then(d=>{
+			if(d==='success'){
+				document.getElementById('purchase-container').classList.add('hidden');
+				document.getElementById('success-message').classList.remove('hidden')
+			}else{
+				alert('Hubo un error al procesar su solicitud.');
+				btn.disabled=false;
+				btn.innerText='ENVIAR SOLICITUD'
+			}
+		}
+	)
+	.catch(()=>	{
+		alert('Error de conexion.');
+		btn.disabled=false;
+		btn.innerText='ENVIAR SOLICITUD'}
+	)});
+</script>
+</body>
+</html>
+

@@ -1,0 +1,12 @@
+﻿<header th:fragment="header">
+    <div class="container header-container">
+        <a th:href="@{/}" class="logo"><i class="fas fa-bolt"></i> GENERA<span>LUZ</span></a>
+        <nav class="nav-links">
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/nosotros}">Nosotros</a>
+            <a th:href="@{/IndexController(action='productos')}">Productos</a>
+            <a th:href="@{/mensajes}">Contacto</a>
+        </nav>
+        <a th:href="@{/mensajes}" class="cta-button">Contacto</a>
+    </div>
+</header>

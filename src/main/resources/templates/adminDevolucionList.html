@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/head :: head('Devoluciones')}"></head>
+<body>
+<div class="admin-container">
+<div th:replace="~{layout/admin_sidebar :: adminSidebar}"></div>
+<main class="admin-main">
+<div class="admin-header">
+<h1>Devoluciones</h1>
+<a th:href="@{/AdminDevolucionController(action='create')}" class="btn btn-accent"><i class="fas fa-plus"></i> Registrar Nueva Devolucion</a>
+</div>
+<div th:if="${param.success != null}" class="alert-success" th:text="${param.success[0] == 'updated' ? 'Estado de devolucion actualizado exitosamente.' : 'Devolucion registrada exitosamente.'}">Devolucion registrada exitosamente.</div>
+<div th:if="${param.error != null}" class="alert-error" style="background:rgba(220,53,69,.1);border:1px solid rgba(220,53,69,.3);color:#ff6b6b;padding:12px;border-radius:8px;margin-bottom:20px;">No se pudo completar la operacion.</div>
+<div class="admin-card">
+<table class="admin-table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Venta</th>
+<th>Cliente</th>
+<th>Producto</th>
+<th>Fecha</th>
+<th>Estado</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<tbody>
+<tr th:each="dev : ${lista}">
+<td th:text="${dev.id}">1</td>
+<td>#<span th:text="${dev.venta_id}">0</span></td>
+<td><strong th:text="${dev.nombre_cliente ?: 'N/A'}">Cliente</strong></td>
+<td th:text="${dev.titulo_producto ?: 'N/A'}">Producto</td>
+<td th:text="${dev.fecha}">Fecha</td>
+<td><span class="badge-status" th:classappend="${dev.estado.name() == 'Aprobada' ? ' status-green' : (dev.estado.name() == 'Rechazada' ? ' status-red' : (dev.estado.name() == 'Completada' ? ' status-orange' : ' status-gray'))}" th:text="${dev.estado}">Solicitada</span></td>
+<td><a th:href="@{/AdminDevolucionController(action='edit', id=${dev.id})}" class="btn-edit"><i class="fas fa-edit"></i> Editar</a></td>
+</tr>
+<tr th:if="${lista == null || #lists.isEmpty(lista)}">
+<td colspan="7" style="text-align:center;padding:40px;color:var(--text-light);">No hay devoluciones registradas.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</main>
+</div>
+<style>.badge-status{padding:5px 12px;border-radius:50px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;display:inline-block}.status-gray{background-color:#edf2f7;color:#4a5568;border:1px solid #cbd5e0}.status-orange{background-color:#fffaf0;color:#dd6b20;border:1px solid #fbd38d}.status-green{background-color:#f0fff4;color:#38a169;border:1px solid #9ae6b4}.status-red{background-color:#fff5f5;color:#e53e3e;border:1px solid #feb2b2}</style>
+</body>
+</html>

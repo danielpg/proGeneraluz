@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/head :: head('Editar Devolucion')}"></head>
+<body>
+<div class="admin-container">
+<div th:replace="~{layout/admin_sidebar :: adminSidebar}"></div>
+<main class="admin-main">
+<div class="admin-header">
+<h1>Editar Devolucion</h1>
+<a th:href="@{/AdminDevolucionController(action='list')}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Volver</a>
+</div>
+<div th:if="${devolucion != null}" class="admin-card" style="max-width:750px;">
+<div style="margin-bottom:25px;border-bottom:1px solid #eee;padding-bottom:20px;">
+<p style="margin-bottom:8px;"><strong>Venta:</strong> #<span th:text="${devolucion.venta_id}">0</span></p>
+<p style="margin-bottom:8px;"><strong>Cliente:</strong> <span th:text="${devolucion.nombre_cliente ?: 'N/A'}">Cliente</span></p>
+<p><strong>Producto:</strong> <span th:text="${devolucion.titulo_producto ?: 'N/A'}">Producto</span></p>
+</div>
+<form th:action="@{/AdminDevolucionController}" method="POST">
+<input type="hidden" name="action" value="update">
+<input type="hidden" name="id" th:value="${devolucion.id}">
+<div class="admin-form-group">
+<label for="estado">Estado</label>
+<select name="estado" id="estado" required>
+<option th:each="estado : ${estados}" th:value="${estado}" th:selected="${estado == devolucion.estado}" th:text="${estado}">Solicitada</option>
+</select>
+</div>
+<div class="admin-actions">
+<button type="submit" class="btn btn-accent"><i class="fas fa-sync"></i> Actualizar Estado</button>
+<a th:href="@{/AdminDevolucionController(action='list')}" class="btn btn-link">Cancelar</a>
+</div>
+</form>
+</div>
+<div th:if="${devolucion == null}" class="alert-error" style="background:rgba(220,53,69,.1);border:1px solid rgba(220,53,69,.3);color:#ff6b6b;padding:12px;border-radius:8px;margin-bottom:20px;">Devolucion no encontrada.</div>
+</main>
+</div>
+</body>
+</html>

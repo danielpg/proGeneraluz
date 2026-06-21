@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/head :: head('Solicitudes de Ventas')}">
+</head>
+<body>
+<div class="admin-container">
+<div th:replace="~{layout/admin_sidebar :: adminSidebar}">
+</div>
+<main class="admin-main">
+<div class="admin-header">
+<h1>
+Solicitudes de Ventas</h1>
+</div>
+<div th:if="${param.success != null && param.success[0] == 'updated'}" class="alert-success">
+Estado de venta actualizado exitosamente.</div>
+<div class="admin-filter-bar admin-card" style="margin-bottom:20px;padding:20px;">
+<form th:action="@{/AdminVentasController}" method="GET" style="display:flex;align-items:center;gap:15px;">
+<input type="hidden" name="action" value="list">
+<label for="estadoId" style="font-weight:700;color:var(--primary-blue);">
+Filtrar por Estado:</label>
+<select name="estadoId" id="estadoId" class="form-select" style="max-width:250px;">
+<option value="">
+-- Todos los Estados --</option>
+<option th:each="ev : ${estados}" th:value="${ev.id}" th:selected="${selectedEstadoId != null && selectedEstadoId == ev.id}" th:text="${ev.nombre}">
+Estado</option>
+</select>
+<button type="submit" class="btn btn-accent">
+Filtrar</button>
+</form>
+</div>
+<div class="admin-card">
+<table class="admin-table">
+<thead>
+<tr>
+<th>
+Cliente</th>
+<th>
+Producto</th>
+<th>
+Precio Total</th>
+<th>
+Fecha</th>
+<th>
+Estado</th>
+<th>
+Acciones</th>
+</tr>
+</thead>
+<tbody>
+<tr th:each="v : ${lista}">
+<td>
+<strong th:text="${v.nombre_cliente}">
+Cliente</strong>
+</td>
+<td th:text="${v.titulo_producto}">
+Producto</td>
+<td>
+S/ <span th:text="${#numbers.formatDecimal(v.precio_total,1,2)}">
+0.00</span>
+</td>
+<td th:text="${v.fecha}">
+Fecha</td>
+<td>
+<span class="badge-status" th:classappend="${v.estado_venta_id == 2 ? ' status-orange' : (v.estado_venta_id == 3 ? ' status-green' : (v.estado_venta_id == 4 ? ' status-red' : ' status-gray'))}" th:text="${v.nombre_estado}">
+Estado</span>
+</td>
+<td>
+<a th:href="@{/AdminVentasController(action='edit', id=${v.id})}" class="btn-edit">
+Editar</a>
+</td>
+</tr>
+<tr th:if="${lista == null || #lists.isEmpty(lista)}">
+<td colspan="6" style="text-align:center;padding:40px;color:var(--text-light);">
+No hay solicitudes de ventas registradas.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</main>
+</div>
+<style>
+.badge-status{padding:5px 12px;border-radius:50px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;display:inline-block}.status-gray{background-color:#edf2f7;color:#4a5568;border:1px solid #cbd5e0}.status-orange{background-color:#fffaf0;color:#dd6b20;border:1px solid #fbd38d}.status-green{background-color:#f0fff4;color:#38a169;border:1px solid #9ae6b4}.status-red{background-color:#fff5f5;color:#e53e3e;border:1px solid #feb2b2}</style>
+</body>
+</html>
+

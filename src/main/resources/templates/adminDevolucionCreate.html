@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/head :: head('Registrar Devolucion')}"></head>
+<body>
+<div class="admin-container">
+<div th:replace="~{layout/admin_sidebar :: adminSidebar}"></div>
+<main class="admin-main">
+<div class="admin-header" style="margin-bottom:30px;">
+<h1>Registrar Devolucion</h1>
+<a th:href="@{/AdminDevolucionController(action='list')}" class="btn" style="background:#eee;color:#333;"><i class="fas fa-times"></i> Cancelar</a>
+</div>
+<div th:if="${param.error != null && param.error[0] == 'venta'}" class="alert-error" style="background:rgba(220,53,69,.1);border:1px solid rgba(220,53,69,.3);color:#ff6b6b;padding:12px;border-radius:8px;margin-bottom:20px;">Seleccione una venta valida.</div>
+<div th:if="${param.error != null && param.error[0] == 'true'}" class="alert-error" style="background:rgba(220,53,69,.1);border:1px solid rgba(220,53,69,.3);color:#ff6b6b;padding:12px;border-radius:8px;margin-bottom:20px;">No se pudo registrar la devolucion.</div>
+<div class="admin-card" style="max-width:850px;">
+<form th:action="@{/AdminDevolucionController}" method="POST">
+<input type="hidden" name="action" value="store">
+<div class="admin-form-group">
+<label for="venta_id">Venta</label>
+<select name="venta_id" id="venta_id" required>
+<option value="">Seleccione una venta</option>
+<option th:each="venta : ${ventas}" th:value="${venta.id}" th:text="${'#' + venta.id + ' - ' + venta.nombre_cliente + ' - ' + venta.titulo_producto + ' - S/ ' + #numbers.formatDecimal(venta.precio_total,1,2)}">Venta</option>
+</select>
+</div>
+<div class="admin-form-group">
+<label for="estado">Estado</label>
+<select name="estado" id="estado" required>
+<option th:each="estado : ${estados}" th:value="${estado}" th:selected="${estado.name() == 'Solicitada'}" th:text="${estado}">Solicitada</option>
+</select>
+</div>
+<div class="admin-form-group">
+<label for="motivo">Motivo</label>
+<textarea id="motivo" name="motivo" rows="5" placeholder="Detalle el motivo de la devolucion"></textarea>
+</div>
+<div class="admin-actions">
+<button type="submit" class="btn btn-accent" style="flex-grow:1;"><i class="fas fa-save"></i> Guardar Devolucion</button>
+</div>
+</form>
+</div>
+</main>
+</div>
+</body>
+</html>

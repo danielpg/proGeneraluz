@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/head :: head('Contacto')}">
+</head>
+<body>
+<div th:replace="~{layout/header :: header}">
+</div>
+<main class="contact-section">
+<div class="container">
+<div class="contact-header">
+<h1>Hable con nuestros expertos en energia</h1>
+<p>Contactenos para consultas sobre alquiler de equipos, soporte tecnico o cotizaciones personalizadas.</p>
+</div>
+<div class="contact-form-container">
+<div id="success-alert" class="alert-success hidden">
+Gracias. Estaremos pronto en contacto.</div>
+<h2>Envienos un mensaje</h2>
+<form th:action="@{/IndexController(action='enviarMensaje')}" method="POST" class="contact-form" id="contactForm">
+<div class="form-group">
+<label for="nombre">Nombre Completo</label>
+<input type="text" id="nombre" name="nombre" required>
+</div>
+<div class="form-group">
+<label for="email">Correo Electronico</label>
+<input type="email" id="email" name="email" required>
+</div>
+<div class="form-group full-width">
+<label for="telefono">Numero de Telefono</label>
+<input type="tel" id="telefono" name="telefono">
+</div>
+<div class="form-group full-width">
+<label for="mensaje">Mensaje</label>
+<textarea id="mensaje" name="mensaje" required></textarea>
+</div>
+<div class="form-submit-container">
+<button type="submit" class="btn-submit">Enviar Mensaje</button>
+</div>
+</form>
+</div>
+</div>
+</main>
+<script>
+	const urlParams=new URLSearchParams(window.location.search);
+	if(urlParams.get('success')==='true'){
+		const alert=document.getElementById('success-alert');
+		const form=document.getElementById('contactForm');
+		alert.classList.remove('hidden');
+		form.reset();setTimeout(()=>{
+			alert.style.opacity='0';
+			setTimeout(()=>	{
+				alert.classList.add('hidden');
+				alert.style.opacity='1'
+			},500)
+		},5000);
+		window.history.replaceState({},document.title,window.location.pathname);
+	}
+</script>
+<div th:replace="~{layout/footer :: footer}">
+</div>
+</body>
+</html>
+

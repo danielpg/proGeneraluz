@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/head :: head('Catalogo de Productos')}"></head>
+<body>
+<div th:replace="~{layout/header :: header}"></div>
+<main class="catalog-section">
+<div class="container">
+	<div class="catalog-intro">
+		<h1>Catalogo de Grupos Electrogenos</h1>
+		<p>Descubra nuestra amplia gama de equipos para alquiler, con potencias desde 10kVA hasta 1000kVA.</p>
+	</div>
+	<div class="catalog-grid">
+		<article class="product-card" th:each="p : ${lista}">
+			<div class="product-image"><img th:src="@{${p.imagen_url}}" th:alt="${p.titulo}"></div>
+			<div class="product-info">
+				<h3 th:text="${p.titulo}">Producto</h3>
+				<ul class="product-specs">
+					<li><strong>Potencia:</strong> <span th:text="${p.potencia}">0</span> KVA</li>
+					<li><strong>Combustible:</strong> Diesel</li>
+					<li><strong>Conexion:</strong> Trifasica</li>
+					<li><strong>Precio: S/ <span th:text="${#numbers.formatDecimal(p.precio,1,2)}">0.00</span></strong></li>
+				</ul>
+				<p class="product-description" th:text="${p.descripcion}">Descripcion</p>
+			</div>
+			<div class="product-action">
+				<a th:href="@{/IndexController(action='verProducto', id=${p.id})}" class="btn-catalog">Comprar este equipo</a>
+			</div>
+		</article>
+		<p th:if="${lista == null || #lists.isEmpty(lista)}" style="grid-column: span 3; text-align: center;">No hay productos disponibles por el momento.</p>
+	</div>
+</div>
+</main>
+<div th:replace="~{layout/footer :: footer}"></div>
+</body>
+</html>
+

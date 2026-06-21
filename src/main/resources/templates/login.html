@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{layout/head :: head('Iniciar Sesion')}"></head>
+  <body>
+    <div th:replace="~{layout/header :: header}"></div>
+    <main class="login-page">
+      <div class="container">
+        <div class="login-card">
+          <div class="login-header">
+            <h2>Iniciar Sesion</h2>
+            <p>Acceda al panel de administracion de Generaluz</p>
+          </div>
+          <div th:if="${error != null}" class="alert alert-error">
+            <i class="fas fa-exclamation-circle"></i>
+            <span th:text="${error}"></span>
+          </div>
+          <div th:if="${param.success != null && param.success[0] == 'loggedout'}" class="alert alert-success">
+            <i class="fas fa-check-circle"></i> Sesion cerrada con exito.
+          </div>
+          <div th:if="${param.error != null && param.error[0] == 'denied'}" class="alert alert-warning">
+            <i class="fas fa-lock"></i> Debe iniciar sesion para acceder a esta seccion.
+          </div>
+          <form th:action="@{/LoginController}" method="POST" class="login-form">
+            <div class="form-group">
+              <label for="email">Correo Electronico</label>
+              <div class="input-with-icon">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="email" name="email" placeholder="ejemplo@generaluz.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="password">Contrasena</label>
+              <div class="input-with-icon">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" name="password" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Entrar <i class="fas fa-sign-in-alt"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+    <div th:replace="~{layout/footer :: footer}"></div>
+  </body>
+</html>

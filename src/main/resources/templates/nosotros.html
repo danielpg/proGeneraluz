@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/head :: head('Nosotros')}">
+</head>
+<body>
+<div th:replace="~{layout/header :: header}">
+</div>
+<main>
+<section class="page-hero" style="background-image: url('/imagenes/hero-generator.png');">
+<div class="container">
+<h1>
+Nosotros</h1>
+<p>
+Expertos en alquiler y soporte de grupos electrogenos.</p>
+</div>
+</section>
+<section class="container info-grid">
+<div class="info-content">
+<h2>
+Quienes Somos</h2>
+<p>
+<strong>
+Generaluz</strong>
+ es una empresa especializada en el alquiler y mantenimiento de grupos electrogenos.</p>
+<p>
+Con mas de 10 anos de experiencia, nos consolidamos por nuestro compromiso con la calidad, la seguridad y el servicio al cliente.</p>
+</div>
+<div class="info-image">
+<img th:src="@{/imagenes/tecnico.png}" alt="Tecnico trabajando en generador">
+</div>
+</section>
+<section class="mission-section">
+<div class="container">
+<div class="mission-card">
+<div class="mission-icon">
+<i class="fas fa-bolt">
+</i>
+</div>
+<div class="mission-text">
+<h2>
+Nuestra Mision</h2>
+<p>
+Proveer soluciones fiables y a medida en energia temporal con equipos modernos y soporte tecnico especializado.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="cta-banner">
+<div class="container">
+<h2>
+Necesita energia temporal para su empresa?</h2>
+<p>
+Contactenos hoy mismo para recibir una solucion a medida.</p>
+<a th:href="@{/mensajes}" class="btn btn-accent" style="display:inline-block;padding:15px 40px;text-decoration:none;">
+CONTACTAR AHORA</a>
+</div>
+</section>
+</main>
+<div th:replace="~{layout/footer :: footer}">
+</div>
+</body>
+</html>
+
+
