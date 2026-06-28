@@ -27,6 +27,7 @@ public class AdminProductosController {
     public String handleGet(
             @RequestParam(required = false) String action,
             @RequestParam(required = false) Integer id,
+            @RequestParam(required = false) String search,
             Model model) {
         try {
             if ("create".equals(action)) {
@@ -46,8 +47,9 @@ public class AdminProductosController {
                 return "redirect:/AdminProductosController?action=list&success=deleted";
             }
 
-            List<Producto> lista = this.productoService.obtenerTodosProductos();
+            List<Producto> lista = this.productoService.buscarProductosPorTitulo(search);
             model.addAttribute("lista", lista);
+            model.addAttribute("search", search);
             model.addAttribute("active", "productos");
             return "adminProductosList";
         } catch (Exception e) {

@@ -23,6 +23,15 @@ public class ProductoService {
         return this.productoRepository.findAll();
     }
 
+    @Transactional(readOnly = true)
+    public List<Producto> buscarProductosPorTitulo(String titulo) {
+        if (titulo == null || titulo.trim().isEmpty()) {
+            return this.productoRepository.findAll();
+        }
+
+        return this.productoRepository.findByTituloContainingIgnoreCase(titulo.trim());
+    }
+
     @Transactional
     public void eliminarProducto(int id) {
         this.productoRepository.deleteById(id);

@@ -1,1 +1,61 @@
-﻿<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{layout/head :: head('Administrar Productos')}"></head><body><div class="admin-container"><div th:replace="~{layout/admin_sidebar :: adminSidebar}"></div><main class="admin-main"><div class="admin-header"><h1>Administrar Productos</h1><a th:href="@{/AdminProductosController(action='create')}" class="btn btn-accent"><i class="fas fa-plus"></i> Nuevo Producto</a></div><div th:if="${param.success != null}" class="alert-success" th:text="${param.success[0] == 'created' ? 'Producto creado exitosamente.' : (param.success[0] == 'updated' ? 'Producto actualizado exitosamente.' : 'Producto eliminado exitosamente.')}"></div><div class="admin-card"><table class="admin-table"><thead><tr><th>Titulo</th><th>Precio</th><th>Stock</th><th>Potencia</th><th>Acciones</th></tr></thead><tbody><tr th:each="prod : ${lista}"><td><strong th:text="${prod.titulo}">Titulo</strong></td><td>S/ <span th:text="${#numbers.formatDecimal(prod.precio,1,2)}">0.00</span></td><td th:text="${prod.stock}">0</td><td><span th:text="${prod.potencia}">0</span> kW</td><td><a th:href="@{/AdminProductosController(action='edit', id=${prod.id})}" class="btn-edit">Editar</a><span style="color:#ddd;">|</span><a th:href="@{/AdminProductosController(action='delete', id=${prod.id})}" class="btn-delete" onclick="return confirm('Esta seguro de eliminar este producto?')">Eliminar</a></td></tr><tr th:if="${lista == null || #lists.isEmpty(lista)}"><td colspan="5" style="text-align:center;padding:40px;color:var(--text-light);">No hay productos registrados.</td></tr></tbody></table></div></main></div></body></html>
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/head :: head('Administrar Productos')}"></head>
+<body>
+<div class="admin-container">
+    <div th:replace="~{layout/admin_sidebar :: adminSidebar}"></div>
+    <main class="admin-main">
+        <div class="admin-header">
+            <h1>Administrar Productos</h1>
+            <a th:href="@{/AdminProductosController(action='create')}" class="btn btn-accent">
+                <i class="fas fa-plus"></i> Nuevo Producto
+            </a>
+        </div>
+
+        <div style="margin-bottom:25px;display:flex;justify-content:space-between;align-items:center;gap:20px;">
+            <form th:action="@{/AdminProductosController}" method="GET" style="flex:1;display:flex;gap:10px;">
+                <input type="hidden" name="action" value="list">
+                <div style="flex:1;position:relative;">
+                    <i class="fas fa-search" style="position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--accent);"></i>
+                    <input type="text" name="search" th:value="${search}" placeholder="Buscar por titulo..." style="width:100%;padding:10px 15px 10px 45px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:var(--white);">
+                </div>
+                <button type="submit" class="btn btn-primary">Buscar</button>
+                <a th:if="${search != null && !#strings.isEmpty(search)}" th:href="@{/AdminProductosController(action='list')}" class="btn btn-secondary">Limpiar</a>
+            </form>
+        </div>
+
+        <div th:if="${param.success != null}" class="alert-success" th:text="${param.success[0] == 'created' ? 'Producto creado exitosamente.' : (param.success[0] == 'updated' ? 'Producto actualizado exitosamente.' : 'Producto eliminado exitosamente.')}"></div>
+
+        <div class="admin-card">
+            <table class="admin-table">
+                <thead>
+                <tr>
+                    <th>Titulo</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Potencia</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="prod : ${lista}">
+                    <td><strong th:text="${prod.titulo}">Titulo</strong></td>
+                    <td>S/ <span th:text="${#numbers.formatDecimal(prod.precio,1,2)}">0.00</span></td>
+                    <td th:text="${prod.stock}">0</td>
+                    <td><span th:text="${prod.potencia}">0</span> kW</td>
+                    <td>
+                        <a th:href="@{/AdminProductosController(action='edit', id=${prod.id})}" class="btn-edit">Editar</a>
+                        <span style="color:#ddd;">|</span>
+                        <a th:href="@{/AdminProductosController(action='delete', id=${prod.id})}" class="btn-delete" onclick="return confirm('Esta seguro de eliminar este producto?')">Eliminar</a>
+                    </td>
+                </tr>
+                <tr th:if="${lista == null || #lists.isEmpty(lista)}">
+                    <td colspan="5" style="text-align:center;padding:40px;color:var(--text-light);" th:text="${search != null && !#strings.isEmpty(search) ? 'No se encontraron productos para su busqueda.' : 'No hay productos registrados.'}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+</body>
+</html>
